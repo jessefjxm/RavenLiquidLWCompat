@@ -31,7 +31,7 @@ return 2;                                                                 // Riv
 **支持** 1.7。
 
 - **源码仓库**：<https://github.com/jessefjxm/RavenLiquidLWCompat>
-- **Steam 创意工坊**：见仓库 README 顶部与 `About/PublishedFileId.txt`
+- **Steam 创意工坊**：<https://steamcommunity.com/sharedfiles/filedetails/?id=3849166632>
 - **许可证**：MIT（见 [LICENSE](LICENSE)）
 
 ---
