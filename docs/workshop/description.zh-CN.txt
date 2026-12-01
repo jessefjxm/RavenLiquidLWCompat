@@ -1,0 +1,19 @@
+渡鸦族（Raven Race - Embers in Shadow）的鸦液湖，在 RimWorld: Living Waters 下的兼容补丁。
+
+【问题】
+Living Waters 借一个字段判断“这是不是能画的水”（RimWorldRivers.WaterField.ClassifyRaw）：没有 waterDepthShader 的水地形一律算成沼泽（Marsh）。鸦液湖恰恰没有这个字段 —— 它由渡鸦族自己的 Raven/LiquidSurface Shader 绘制，运行期会替换 terrain.graphic 并把 waterDepthMaterial 置空。结果：鸦液湖既拿不到 LW 的湖面 / 岸线 / 波光 / 水下生物，又被盖上一层沼泽泥水、浮萍和朽木。
+
+【本包做什么】
+只改 Living Waters 的看法（Harmony + 反射，不引用 RimWorldRivers.dll；没装 LW 时零动作），不碰任何地形定义 —— 因为 waterBodyType 被本体钓鱼 / 鱼群 / 水体追踪直接使用，改了等于砍掉鸦液湖的钓鱼。
+
+【三种模式（模组设置里切换）】
+· 忽略鸦液（默认）：LW 完全不绘制鸦液，渡鸦族原贴图 100% 保留；
+· 当湖来画：LW 按静水湖画（岸线 / 波光 / 涟漪 / 水下生物），并用滑块控制鸦液本体保留多少（水面不透明度 0 = 一点没动，1 = 全被 LW 盖住），水色可朝鸦液的白拉；鸦液温泉可当成 LW 的热泉；
+· 关闭：两个模组都按原样（= 不装本包时的坏状态，用来对比）。
+
+改模式要重新读档（LW 会按地形定义缓存分类结果）。
+
+【依赖】Harmony。Living Waters 可选（不装则本模组不生效）。支持 1.7。
+
+源码：https://github.com/jessefjxm/RavenLiquidLWCompat
+许可证：MIT

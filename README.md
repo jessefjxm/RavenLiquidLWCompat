@@ -88,6 +88,14 @@ dotnet build RavenLiquidLWCompat.csproj -c Release -p:NuGetAudit=false
 
 （产物目录 `1.7/` 不入库，见 `.gitignore`；发布包由 `Mods/RavenLiquidLWCompat/` 里那一份同步。）
 
+## 工坊说明（分语言，不要混写）
+
+- 工坊页面是**分语言**的两份说明，不是一份中英混排：默认（英文）= `docs/workshop/description.en.txt`，
+  `schinese` 本地化 = `docs/workshop/description.zh-CN.txt`，两份都带本仓库地址；
+- `About/About.xml` 的 `<description>` 只放**英文**（它就是默认语言，游戏内与工坊默认说明共用这一份）；
+- 改说明要走 SteamUGC（`SetItemUpdateLanguage` + `SetItemDescription`），游戏自带的「更新」不会改说明；
+  用游戏「上传/更新」之后，默认标题会被 `About.xml` 的 `<name>` 覆盖，需要再推一次英文说明把标题改回来。
+
 ## 已知限制
 
 - 只核对过 Living Waters **1.7** 的 DLL（方法名/材质字段用离线探针 `ClassifyRaw` / `FlavorOf` /

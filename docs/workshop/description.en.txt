@@ -1,0 +1,19 @@
+Makes the raven-liquid lakes of Raven Race (ZuoYao.RavenRace) coexist with RimWorld: Living Waters (patrickschwarzer.rivers).
+
+WHY IT BREAKS
+Living Waters decides what counts as water by a single field, RimWorldRivers.WaterField.ClassifyRaw: a water terrain without "waterDepthShader" is classified as MARSH. The raven liquid lakes deliberately have none - they are drawn by Raven Race's own Raven/LiquidSurface shader - so Living Waters treats them as marsh: it draws no lake at all (no soft shores, no sparkle, no underwater life) and puts its marsh mud, duckweed and driftwood on top of the raven liquid.
+
+WHAT THIS MOD DOES
+It changes only what Living Waters thinks of those cells (Harmony + reflection; it never references RimWorldRivers.dll and does nothing when Living Waters is absent). Terrain defs are left alone on purpose: waterBodyType drives vanilla fishing and water-body tracking, so changing it would break fishing in raven lakes.
+
+MODES (in the mod settings; the settings page itself is in Chinese)
+- Hands off (default): Living Waters ignores raven liquid, the original texture is 100% untouched.
+- Lake: Living Waters draws it as still water (shores, sparkle, ripples, underwater life). Sliders control how much of the raven-liquid surface stays visible (0 = untouched, 1 = fully covered) and how far its water colour is tinted toward raven white. The raven liquid hot spring can be treated as a Living Waters hot spring.
+- Off: both mods behave as if this patch were not installed (the broken state).
+
+Changing the mode needs a reload - Living Waters caches its classification per terrain def.
+
+REQUIRES Harmony. Living Waters is optional (without it the mod does nothing). RimWorld 1.7.
+
+Source code: https://github.com/jessefjxm/RavenLiquidLWCompat
+License: MIT.
