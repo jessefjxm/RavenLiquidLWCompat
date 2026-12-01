@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Raven Liquid × Living Waters — 鸦液湖兼容</name>
+  <author>jessefjxm</author>
+  <packageId>jessefjxm.RavenLiquidLWCompat</packageId>
+  <modVersion>0.1.0</modVersion>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>zuoyao.ravenrace</li>
+    <li>patrickschwarzer.rivers</li>
+  </loadAfter>
+  <description>Makes the raven-liquid lakes of Raven Race (ZuoYao.RavenRace) coexist with RimWorld: Living Waters (patrickschwarzer.rivers).
+
+WHY IT BREAKS
+Living Waters decides what is water by one field, RimWorldRivers.WaterField.ClassifyRaw: a water terrain without
+"waterDepthShader" is classified as MARSH. Raven liquid lakes deliberately have no such shader (they are drawn by
+Raven Race's own Raven/LiquidSurface shader), so Living Waters treats them as marsh: it draws no lake at all
+(no soft shores, no sparkle, no underwater life) and covers them with its marsh mud, duckweed and driftwood.
+
+WHAT THIS MOD DOES
+It patches only Living Waters' view of the terrain (Harmony, by reflection; it never references RimWorldRivers.dll
+and does nothing when Living Waters is absent). It never touches terrain defs, because "waterBodyType" drives
+vanilla fishing and water-body tracking - changing it would break fishing in raven lakes.
+
+MODES (mod settings)
+- Hands off (default): Living Waters ignores raven liquid completely, the original texture is 100% untouched.
+- Lake: Living Waters draws it as still water (shores, sparkle, ripples, underwater life), with sliders for how much
+  of the raven-liquid surface stays visible (0 = untouched, 1 = fully covered) and how far the water colour is tinted
+  toward raven white. The raven liquid hot spring can be treated as a Living Waters hot spring.
+- Off: both mods behave as if this patch were not installed (the broken state).
+
+Changing the mode needs a reload - Living Waters caches its classification per terrain def.
+
+REQUIRES Harmony. Living Waters is optional (without it the mod does nothing). RimWorld 1.7.
+
+Source: https://github.com/jessefjxm/RavenLiquidLWCompat
+
+---
+
+渡鸦族（Raven Race - Embers in Shadow）的鸦液湖，在 RimWorld: Living Waters 下的兼容补丁。
+
+【问题】
+Living Waters 用 RimWorldRivers.WaterField.ClassifyRaw 判断“这是不是能画的水”：没有 waterDepthShader 的水地形
+一律算成沼泽（Marsh）。鸦液湖恰恰没有这个字段 —— 它由渡鸦族自己的 Raven/LiquidSurface Shader 画，运行期会替换
+terrain.graphic 并把 waterDepthMaterial 置空。结果：鸦液湖既拿不到 LW 的湖面 / 岸线 / 波光 / 水下生物，还被盖上一
+层沼泽泥水、浮萍和朽木。
+
+【本包做什么】
+只改 Living Waters 的看法（Harmony + 反射，不引用 RimWorldRivers.dll；没装 LW 时零动作），不碰任何地形定义 ——
+因为 waterBodyType 被本体钓鱼 / 鱼群 / 水体追踪直接使用，改了等于砍掉鸦液湖的钓鱼。
+
+【三种模式（模组设置里切换）】
+- 忽略鸦液（默认）：LW 完全不绘制鸦液，渡鸦族原贴图 100% 保留；
+- 当湖来画：LW 按静水湖画（岸线 / 波光 / 涟漪 / 水下生物），并用滑块控制鸦液本体保留多少
+  （水面不透明度 0 = 一点没动，1 = 全被 LW 盖住），水色可朝鸦液的白拉；鸦液温泉可当成 LW 的热泉；
+- 关闭：两个模组都按原样（= 不装本包时的坏状态，用来对比）。
+
+改模式要重新读档（LW 会按地形定义缓存分类结果）。
+
+【依赖】Harmony。Living Waters 可选（不装则本模组不生效）。支持 1.7。
+
+源码：https://github.com/jessefjxm/RavenLiquidLWCompat
+</description>
+</ModMetaData>
